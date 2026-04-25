@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Excel Profissional - Planos e Área do Aluno</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: #0a0f1c;
+    color: #eef2ff;
+    overflow-x: hidden;
+}
+
+.hero {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, rgba(10,15,28,0.92), rgba(10,15,28,0.96)), url('https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=2070');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #e0f2fe, #2ecc71);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 1rem;
+}
+
+.pulse-btn {
+    background: linear-gradient(135deg, #1e6b3c, #2ecc71);
+    border: none;
+    font-weight: bold;
+    padding: 14px 32px;
+    border-radius: 40px;
+    font-size: 1.1rem;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    display: inline-block;
+}
+
+.pulse-btn:hover {
+    transform: scale(1.03);
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+}
+
+.section {
+    padding: 70px 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* PLANOS */
+.plans-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.plan-card {
+    background: rgba(20, 28, 45, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 32px;
+    padding: 32px 24px;
+    width: 320px;
+    transition: 0.3s;
+    border: 1px solid rgba(46,204,113,0.3);
+    position: relative;
+}
+
+.plan-card:hover {
+    transform: translateY(-10px);
+    border-color: #2ecc71;
+}
+
+.plan-card.popular {
+    border: 2px solid #2ecc71;
+    background: rgba(30, 50, 60, 0.95);
+}
+
+.plan-price {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #2ecc71;
+    margin: 15px 0;
+}
+
+.plan-name {
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.plan-features {
+    text-align: left;
+    margin: 20px 0;
+    min-height: 280px;
+}
+
+.plan-features li {
+    list-style: none;
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.plan-features li:before {
+    content: "✓";
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.btn-plan {
+    background: #2ecc71;
+    color: #0a0f1c;
+    padding: 12px;
+    border-radius: 40px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.2s;
+}
+
+.btn-plan:hover {
+    transform: scale(1.02);
+    background: #27ae60;
+}
+
+.badge-hot {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: #e74c3c;
+    padding: 5px 15px;
+    border-radius: 40px;
+    font-size: 0.8rem;
+}
+
+/* FORMULÁRIOS */
+.form-container {
+    background: rgba(20, 28, 40, 0.8);
+    backdrop-filter: blur(12px);
+    border-radius: 32px;
+    padding: 32px;
+    max-width: 800px;
+    margin: 30px auto;
+    text-align: left;
+    border: 1px solid rgba(46,204,113,0.3);
+}
+
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.input-group input {
+    flex: 1;
+    padding: 14px 18px;
+    border-radius: 60px;
+    border: none;
+    background: #1e2a3a;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    border: 1px solid #2c3e44;
+}
+
+.input-group input:focus {
+    border-color: #2ecc71;
+}
+
+.row-2cols {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.row-2cols > div {
+    flex: 1;
+}
+
+.btn-social {
+    background: #2c3e50;
+    border: none;
+    padding: 12px;
+    border-radius: 48px;
+    font-weight: bold;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.btn-google {
+    background: #dd4b39;
+}
+
+.btn-facebook {
+    background: #3b5998;
+}
+
+.payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.pay-card {
+    background: #111827;
+    border-radius: 28px;
+    padding: 16px 32px;
+    text-align: center;
+    min-width: 130px;
+    cursor: pointer;
+    border: 1px solid #2ecc71;
+    transition: 0.2s;
+}
+
+.pay-card:hover {
+    background: #1f2a3e;
+    transform: scale(1.05);
+}
+
+.badge-seguro {
+    background: #0c3b2a;
+    border-radius: 40px;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.float-wpp {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: #25D366;
+    border-radius: 60px;
+    padding: 12px 20px;
+    font-weight: bold;
+    color: black;
+    text-decoration: none;
+    z-index: 99;
+}
+
+.float-wpp a {
+    color: black;
+    text-decoration: none;
+}
+
+/* ANIMAÇÃO DE TRANSIÇÃO SUAVE */
+.smooth-scroll {
+    scroll-behavior: smooth;
+}
+
+/* ANIMAÇÃO DE DESTAQUE PARA OS PLANOS */
+@keyframes highlightPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 20px rgba(46, 204, 113, 0);
+        transform: scale(1.02);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+        transform: scale(1);
+    }
+}
+
+.highlight-plan {
+    animation: highlightPulse 0.8s ease-out;
+}
+
+/* ANIMAÇÃO DE SCROLL PARA OS PLANOS */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.plan-card {
+    animation: fadeSlideUp 0.5s ease forwards;
+    animation-delay: calc(var(--order, 0) * 0.1s);
+    opacity: 0;
+}
+
+.plan-card.reveal-card {
+    opacity: 1;
+}
+
+/* LOADING */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 200000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(46, 204, 113, 0.3);
+    border-top-color: #2ecc71;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* MODAL DASHBOARD */
+.modal-dashboard {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.96);
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+}
+
+.dashboard-content {
+    background: #0f172a;
+    max-width: 750px;
+    width: 90%;
+    border-radius: 48px;
+    padding: 40px 30px;
+    border: 2px solid #2ecc71;
+    position: relative;
+    animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-dash {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.close-dash:hover {
+    color: #2ecc71;
+}
+
+.topics-list li {
+    background: rgba(46, 204, 113, 0.1);
+    margin: 12px 0;
+    padding: 12px 20px;
+    border-radius: 60px;
+    list-style: none;
+    border-left: 4px solid #2ecc71;
+}
+
+/* IA CHAT */
+.ia-chat {
+    position: fixed;
+    bottom: 100px;
+    right: 28px;
+    width: 360px;
+    background: #1a2332;
+    border-radius: 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #2ecc71;
+}
+
+.ia-header {
+    background: #0f172a;
+    padding: 16px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.ia-messages {
+    height: 320px;
+    overflow-y: auto;
+    padding: 12px;
+    background: #0f172a;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ia-input-area {
+    display: flex;
+    padding: 12px;
+    background: #0a0f1c;
+    gap: 8px;
+}
+
+.ia-input-area input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 40px;
+    border: none;
+    background: #1e2a3a;
+    color: white;
+}
+
+.ia-input-area button {
+    background: #2ecc71;
+    border: none;
+    border-radius: 40px;
+    padding: 0 16px;
+    cursor: pointer;
+}
+
+.message-bot,
+.message-user {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.message-user {
+    background: #2ecc71;
+    color: #000;
+    align-self: flex-end;
+}
+
+.message-bot {
+    background: #1e2a3a;
+    color: #f0f0f0;
+    align-self: flex-start;
+}
+
+.ia-chat.minimized .ia-messages,
+.ia-chat.minimized .ia-input-area {
+    display: none;
+}
+
+.ia-chat.minimized {
+    width: auto;
+    bottom: 90px;
+}
+
+/* TOAST */
+.toast-msg {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e2a36;
+    color: #e2e8f0;
+    padding: 12px 30px;
+    border-radius: 50px;
+    z-index: 10000;
+    font-weight: bold;
+    border-left: 6px solid #2ecc71;
+}
+
+/* REVEAL ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <div>
+        <h1 class="reveal">🚀 Domine o Excel & Transforme sua Carreira</h1>
+        <p class="reveal" style="font-size: 1.2rem; margin-top: 15px;">Escolha o plano ideal e comece hoje!</p>
+        <button class="pulse-btn reveal" id="verPlanosBtn">📊 VER PLANOS</button>
+    </div>
+</div>
+
+<!-- PLANOS -->
+<div class="section" id="plans-section">
+    <h2 class="reveal">🎯 Escolha seu Plano</h2>
+    <div class="plans-container" id="plansContainer">
+        <div class="plan-card reveal" style="--order:0">
+            <div class="plan-name">📘 Básico</div>
+            <div class="plan-price">R$ 49,90</div>
+            <ul class="plan-features">
+                <li>✅ Fundamentos + Fórmulas essenciais</li>
+                <li>✅ Formatação profissional</li>
+                <li>✅ Certificado básico</li>
+                <li>❌ Dashboards</li>
+            </ul>
+            <button class="btn-plan" onclick="selectPlan('Básico', 49.90)">Escolher</button>
+        </div>
+        <div class="plan-card popular reveal" style="--order:1">
+            <div class="badge-hot">🔥 Mais Vendido</div>
+            <div class="plan-name">🚀 Profissional</div>
+            <div class="plan-price">R$ 110,80</div>
+            <ul class="plan-features">
+                <li>✅ Tudo do Básico</li>
+                <li>✅ Tabelas Dinâmicas + Dashboards</li>
+                <li>✅ Power Query</li>
+                <li>✅ Certificado Profissional</li>
+            </ul>
+            <button class="btn-plan" onclick="selectPlan('Profissional', 110.80)">Escolher</button>
+        </div>
+        <div class="plan-card reveal" style="--order:2">
+            <div class="plan-name">🏆 Premium</div>
+            <div class="plan-price">R$ 260,40</div>
+            <ul class="plan-features">
+                <li>✅ Tudo do Profissional</li>
+                <li>✅ VBA + Macros (Automação)</li>
+                <li>✅ Power BI + Mentoria ao vivo</li>
+                <li>✅ Grupo VIP + Certificado Premium</li>
+            </ul>
+            <button class="btn-plan" onclick="selectPlan('Premium', 260.40)">Escolher</button>
+        </div>
+    </div>
+</div>
+
+<!-- CHECKOUT + LOGIN -->
+<div class="section" id="checkout-section">
+    <h2 class="reveal" id="checkoutTitle">💳 Finalize sua Matrícula</h2>
+    <div class="form-container">
+        <div style="display: flex; gap: 10px; margin-bottom: 25px;">
+            <button id="btnTabPagamento" class="pulse-btn" style="flex:1; background: #217346;">🛒 Pagamento</button>
+            <button id="btnTabLogin" class="pulse-btn" style="flex:1; background: #2c3e50;">📚 Já sou aluno (Login)</button>
+        </div>
+
+        <div id="painelCompra">
+            <div style="background:#1e3a2f; padding:12px; border-radius: 28px; margin-bottom:20px; text-align:center;" id="selectedPlanDisplay">
+                ⚡ Nenhum plano selecionado
+            </div>
+            <div class="input-group"><input type="text" id="nomeCompleto" placeholder="Nome completo *"></div>
+            <div class="input-group"><input type="email" id="emailCompra" placeholder="E-mail *"></div>
+            <div class="input-group"><input type="text" id="cpf" placeholder="CPF * (11 números)" maxlength="14"></div>
+            <div class="input-group"><input type="text" id="telefone" placeholder="WhatsApp"></div>
+            <div class="row-2cols">
+                <div><input type="text" id="cep" placeholder="CEP"></div>
+                <div><input type="text" id="endereco" placeholder="Endereço"></div>
+                <div><input type="text" id="numeroCasa" placeholder="Número"></div>
+            </div>
+            <div class="payment-methods">
+                <div class="pay-card" onclick="processPayment('pix')">📱 PIX</div>
+                <div class="pay-card" onclick="processPayment('card')">💳 Cartão</div>
+                <div class="pay-card" onclick="processPayment('boleto')">📄 Boleto</div>
+                <div class="pay-card" onclick="processPayment('stripe')">💳 Stripe</div>
+            </div>
+            <div class="badge-seguro">🔒 Pagamento criptografado · Curso 100% confiável</div>
+        </div>
+
+        <div id="painelLogin" style="display:none;">
+            <h3>🔐 Acesso Seguro - Verificação em duas etapas</h3>
+            <p style="margin-bottom: 20px; font-size: 0.9rem;">⚠️ Para sua segurança, informe seu <strong>CPF</strong> cadastrado + login social ou e-mail.</p>
+            <div class="input-group">
+                <input type="text" id="loginCpf" placeholder="CPF * (11 números)" maxlength="14">
+            </div>
+            <div style="margin: 15px 0; text-align:center; color:#aaa;">━━━ ou ━━━</div>
+            <div style="display: flex; gap: 15px; margin: 15px 0;">
+                <button id="googleLoginBtn" class="btn-social btn-google">🔵 Google (Simulado)</button>
+                <button id="facebookLoginBtn" class="btn-social btn-facebook">📘 Facebook (Simulado)</button>
+            </div>
+            <div style="text-align:center; margin: 10px 0;">ou acesse com e-mail e senha:</div>
+            <div class="input-group"><input type="email" id="loginEmail" placeholder="E-mail cadastrado"></div>
+            <div class="input-group"><input type="password" id="loginSenha" placeholder="Senha"></div>
+            <button class="pulse-btn" style="width:100%;" onclick="emailPasswordLogin()">Entrar com E-mail</button>
+            <div class="badge-seguro" style="margin-top: 20px;">🔒 CPF obrigatório para login - proteção antifraude</div>
+        </div>
+    </div>
+</div>
+
+<!-- IA CHAT -->
+<div class="ia-chat" id="iaChat">
+    <div class="ia-header" onclick="toggleChat()">
+        <span>🤖 Assistente IA</span>
+        <span>▼</span>
+    </div>
+    <div class="ia-messages" id="iaMessages">
+        <div class="message-bot">Olá! Pergunte sobre os planos, diferenças ou pagamentos. 💬</div>
+    </div>
+    <div class="ia-input-area">
+        <input type="text" id="iaQuestion" placeholder="Digite sua dúvida..." onkeypress="if(event.key==='Enter') askIA()">
+        <button onclick="askIA()">Enviar</button>
+    </div>
+</div>
+
+<div class="float-wpp"><a href="https://wa.me/5511999999999">💬 Suporte WhatsApp</a></div>
+
+<script>
+// ============= SISTEMA COMPLETO =============
+let selectedPlanName = "", selectedPlanPrice = 0;
+let usuariosCadastrados = [];
+
+function loadUsers() {
+    const stored = localStorage.getItem("excel_usuarios");
+    if (stored) {
+        usuariosCadastrados = JSON.parse(stored);
+    } else {
+        usuariosCadastrados = [{
+            email: "demo@excel.com",
+            cpf: "12345678901",
+            nome: "Aluno Demo",
+            plano: "Premium",
+            senha: "123456"
+        }];
+        localStorage.setItem("excel_usuarios", JSON.stringify(usuariosCadastrados));
+    }
+}
+loadUsers();
+
+function saveUsers() {
+    localStorage.setItem("excel_usuarios", JSON.stringify(usuariosCadastrados));
+}
+
+// ANIMAÇÃO DE SCROLL COM DESTAQUE
+const verPlanosBtn = document.getElementById("verPlanosBtn");
+const plansSection = document.getElementById("plans-section");
+
+function scrollToPlansWithAnimation() {
+    // Scroll suave
+    plansSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    
+    // Adicionar classe de destaque nos cards
+    const cards = document.querySelectorAll('.plan-card');
+    cards.forEach((card, index) => {
+        setTimeout(() => {
+            card.classList.add('highlight-plan');
+            setTimeout(() => {
+                card.classList.remove('highlight-plan');
+            }, 800);
+        }, index * 150);
+    });
+    
+    // Mostrar toast de confirmação
+    showToast("✨ Planos em destaque! Escolha o ideal para você.");
+}
+
+verPlanosBtn?.addEventListener("click", scrollToPlansWithAnimation);
+
+window.selectPlan = (plan, price) => {
+    selectedPlanName = plan;
+    selectedPlanPrice = price;
+    document.getElementById("selectedPlanDisplay").innerHTML = `✅ Plano selecionado: <strong>${plan}</strong> - R$ ${price.toFixed(2)}`;
+    document.getElementById("checkoutTitle").innerHTML = `💳 Finalizar Compra - ${plan}`;
+    document.getElementById("checkout-section").scrollIntoView({ behavior: "smooth" });
+    showToast(`📌 Plano ${plan} selecionado! Preencha seus dados para finalizar.`);
+};
+
+function showLoading(show) {
+    let overlay = document.querySelector('.loading-overlay');
+    if (show) {
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.className = 'loading-overlay';
+            overlay.innerHTML = '<div class="spinner"></div><p style="color:white;">Processando pagamento...</p>';
+            document.body.appendChild(overlay);
+        }
+    } else {
+        if (overlay) overlay.remove();
+    }
+}
+
+function processPayment(method) {
+    if (!selectedPlanName) { showToast("⚠️ Escolha um plano primeiro!"); return; }
+    const nome = document.getElementById("nomeCompleto").value.trim();
+    const email = document.getElementById("emailCompra").value.trim();
+    const cpf = document.getElementById("cpf").value.replace(/\D/g, '');
+    if (!nome || !email || cpf.length !== 11) { showToast("Preencha Nome, E-mail e CPF válido (11 dígitos)"); return; }
+    
+    showLoading(true);
+    setTimeout(() => {
+        const existe = usuariosCadastrados.find(u => u.email === email);
+        if (existe) {
+            showLoading(false);
+            showToast("⚠️ Este e-mail já possui cadastro! Faça login.");
+            document.getElementById("painelCompra").style.display = "none";
+            document.getElementById("painelLogin").style.display = "block";
+            return;
+        }
+        
+        const novoUsuario = {
+            email: email,
+            cpf: cpf,
+            nome: nome,
+            plano: selectedPlanName,
+            telefone: document.getElementById("telefone").value,
+            dataCompra: new Date().toISOString(),
+            senha: null
+        };
+        usuariosCadastrados.push(novoUsuario);
+        saveUsers();
+        
+        showLoading(false);
+        showToast(`✅ Pagamento aprovado! Plano ${selectedPlanName} ativado. Faça login com seu CPF.`);
+        document.getElementById("painelCompra").style.display = "none";
+        document.getElementById("painelLogin").style.display = "block";
+        document.getElementById("loginCpf").value = cpf;
+    }, 1500);
+}
+
+function realizarLoginComCpf(email, cpf) {
+    const cpfLimpo = cpf.replace(/\D/g, '');
+    if (cpfLimpo.length !== 11) { showToast("CPF inválido!"); return false; }
+    const usuario = usuariosCadastrados.find(u => u.email === email && u.cpf === cpfLimpo);
+    if (!usuario) { showToast("❌ CPF não corresponde ao cadastro!"); return false; }
+    showToast(`✅ Login realizado! Bem-vindo, ${usuario.nome}`);
+    showDashboardAfterLogin(usuario.nome, usuario.plano);
+    return true;
+}
+
+document.getElementById("googleLoginBtn")?.addEventListener("click", () => {
+    const cpf = document.getElementById("loginCpf").value;
+    if (!cpf) { showToast("⚠️ Informe seu CPF para prosseguir"); return; }
+    const emailSimulado = prompt("Login Google Simulado\nDigite seu e-mail cadastrado:", "demo@excel.com");
+    if (!emailSimulado) return;
+    const usuario = usuariosCadastrados.find(u => u.email === emailSimulado);
+    if (!usuario) { showToast("❌ E-mail não encontrado."); return; }
+    const cpfLimpo = cpf.replace(/\D/g, '');
+    if (usuario.cpf !== cpfLimpo) { showToast("❌ CPF não corresponde!"); return; }
+    showToast(`✅ Login Google! Bem-vindo, ${usuario.nome}`);
+    showDashboardAfterLogin(usuario.nome, usuario.plano);
+});
+
+document.getElementById("facebookLoginBtn")?.addEventListener("click", () => {
+    const cpf = document.getElementById("loginCpf").value;
+    if (!cpf) { showToast("⚠️ Informe seu CPF"); return; }
+    const emailSimulado = prompt("Login Facebook Simulado\nDigite seu e-mail cadastrado:", "demo@excel.com");
+    if (!emailSimulado) return;
+    const usuario = usuariosCadastrados.find(u => u.email === emailSimulado);
+    if (!usuario) { showToast("❌ E-mail não encontrado."); return; }
+    const cpfLimpo = cpf.replace(/\D/g, '');
+    if (usuario.cpf !== cpfLimpo) { showToast("❌ CPF não corresponde!"); return; }
+    showToast(`✅ Login Facebook! Bem-vindo, ${usuario.nome}`);
+    showDashboardAfterLogin(usuario.nome, usuario.plano);
+});
+
+window.emailPasswordLogin = () => {
+    const email = document.getElementById("loginEmail").value.trim();
+    const senha = document.getElementById("loginSenha").value;
+    const cpf = document.getElementById("loginCpf").value;
+    if (!email || !senha) { showToast("Preencha e-mail e senha"); return; }
+    if (!cpf) { showToast("CPF obrigatório"); return; }
+    const usuario = usuariosCadastrados.find(u => u.email === email);
+    if (!usuario) { showToast("❌ E-mail não encontrado."); return; }
+    const cpfLimpo = cpf.replace(/\D/g, '');
+    if (usuario.cpf !== cpfLimpo) { showToast("❌ CPF incorreto!"); return; }
+    if (!usuario.senha && senha.length >= 4) {
+        usuario.senha = senha;
+        saveUsers();
+    }
+    if (usuario.senha !== senha) { showToast("❌ Senha incorreta!"); return; }
+    showToast(`✅ Login realizado! Bem-vindo, ${usuario.nome}`);
+    showDashboardAfterLogin(usuario.nome, usuario.plano);
+};
+
+function showDashboardAfterLogin(nome, plano) {
+    const modal = document.createElement('div');
+    modal.className = 'modal-dashboard';
+    modal.innerHTML = `
+        <div class="dashboard-content">
+            <div class="close-dash" onclick="this.closest('.modal-dashboard').remove()">&times;</div>
+            <h2 style="color:#2ecc71;">🎓 Bem-vindo, ${nome}!</h2>
+            <p>Seu plano: <strong style="color:#f1c40f;">${plano}</strong></p>
+            <p>📚 <strong>Resumo do curso (sem spoilers):</strong></p>
+            <ul class="topics-list">
+                <li>📌 Módulo 1: Fundamentos, atalhos e formatação profissional</li>
+                <li>📌 Módulo 2: Fórmulas essenciais (SE, SOMASE, PROCV, XLOOKUP)</li>
+                ${plano !== 'Básico' ? '<li>📌 Módulo 3: Tabelas Dinâmicas e análise de dados</li>' : ''}
+                ${plano !== 'Básico' ? '<li>📌 Módulo 4: Dashboards interativos completos</li>' : ''}
+                ${plano === 'Profissional' || plano === 'Premium' ? '<li>📌 Módulo 5: Power Query (transformação de dados)</li>' : ''}
+                ${plano === 'Premium' ? '<li>📌 Módulo 6: Automação VBA + Macros avançadas</li>' : ''}
+                ${plano === 'Premium' ? '<li>📌 Módulo 7: Power BI + Modelagem Financeira</li>' : ''}
+                <li>📌 Projeto prático + Certificado reconhecido</li>
+            </ul>
+            <button class="pulse-btn" onclick="alert('📹 As aulas serão liberadas em breve no seu e-mail!')">📚 Acessar Conteúdo</button>
+        </div>
+    `;
+    document.body.appendChild(modal);
+}
+
+// IA
+async function askIA() {
+    const input = document.getElementById("iaQuestion");
+    const q = input.value.trim();
+    if (!q) return;
+    addMessage(q, "user");
+    input.value = "";
+    addMessage(getAIResponse(q), "bot");
+}
+
+function addMessage(text, sender) {
+    const container = document.getElementById("iaMessages");
+    const div = document.createElement("div");
+    div.className = sender === "user" ? "message-user" : "message-bot";
+    div.innerText = text;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+}
+
+function getAIResponse(q) {
+    const lower = q.toLowerCase();
+    if (lower.includes("diferença") || lower.includes("plano")) return "📊 Básico R$49,90 (fundamentos), Profissional R$110,80 (Dashboards+Power Query), Premium R$260,40 (VBA+Power BI+mentoria).";
+    if (lower.includes("basico")) return "Plano Básico R$49,90: Excel essencial, fórmulas e certificado.";
+    if (lower.includes("profissional")) return "Profissional R$110,80: inclui Dashboards, Tabelas Dinâmicas e Power Query. Mais vendido!";
+    if (lower.includes("premium")) return "Premium R$260,40: automação VBA, Power BI, grupo VIP e mentoria ao vivo.";
+    if (lower.includes("pagamento") || lower.includes("pix")) return "Aceitamos PIX, Cartão de Crédito/Débito, Boleto e Stripe. Tudo seguro!";
+    return "🤩 Excelente pergunta! Recomendo ver a tabela de planos acima. Para mais detalhes, fale com nosso suporte!";
+}
+
+function toggleChat() { document.getElementById("iaChat").classList.toggle("minimized"); }
+function showToast(msg) {
+    let div = document.createElement("div"); div.className = "toast-msg"; div.innerText = msg;
+    document.body.appendChild(div); setTimeout(() => div.remove(), 3500);
+}
+
+// Abas
+document.getElementById("btnTabPagamento")?.addEventListener("click", () => {
+    document.getElementById("painelCompra").style.display = "block";
+    document.getElementById("painelLogin").style.display = "none";
+});
+document.getElementById("btnTabLogin")?.addEventListener("click", () => {
+    document.getElementById("painelCompra").style.display = "none";
+    document.getElementById("painelLogin").style.display = "block";
+});
+
+// Reveal animation
+const reveals = document.querySelectorAll('.reveal');
+function animateOnScroll() {
+    const trigger = window.innerHeight * 0.85;
+    reveals.forEach(el => { if (el.getBoundingClientRect().top < trigger) el.classList.add('active'); });
+}
+window.addEventListener('scroll', animateOnScroll);
+window.addEventListener('load', animateOnScroll);
+
+// Máscaras
+document.getElementById("cpf")?.addEventListener("input", function(e) {
+    let val = e.target.value.replace(/\D/g,'');
+    if(val.length > 11) val = val.slice(0,11);
+    e.target.value = val.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+});
+document.getElementById("loginCpf")?.addEventListener("input", function(e) {
+    let val = e.target.value.replace(/\D/g,'');
+    if(val.length > 11) val = val.slice(0,11);
+    e.target.value = val;
+});
+</script>
+</body>
+</html>
